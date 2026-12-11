@@ -1,0 +1,33 @@
+{
+  "day": "2026-12-11",
+  "totalMonitored": 775,
+  "online": 360,
+  "survivalRatePct": 46.5,
+  "down3PlusDays": 413,
+  "clientsCovered": [
+    "OpenCode",
+    "Gemini CLI",
+    "Block Goose"
+  ],
+  "errorMatrix": [
+    {
+      "client": "OpenCode",
+      "code": "404",
+      "rootCause": "Duplicate /v1/v1 or missing /v1/responses on New-API",
+      "fix": "Use @ai-sdk/openai-compatible + single /v1"
+    },
+    {
+      "client": "Gemini CLI",
+      "code": "400",
+      "rootCause": "auto-gemini-3 alias not mapped by third-party relay",
+      "fix": "Explicitly pin GEMINI_MODEL and drop /v1 from GOOGLE_GEMINI_BASE_URL"
+    },
+    {
+      "client": "Block Goose",
+      "code": "404 / [1210]",
+      "rootCause": "Empty custom provider URL or unsupported thinking params",
+      "fix": "Set OPENAI_HOST + OPENAI_BASE_PATH=v1/chat/completions and disable unsupported reasoning fields"
+    }
+  ],
+  "verifyLiveUrl": "https://jvlangai.com/alive?utm_source=github_agent_fixer&utm_campaign=g1030-23"
+}

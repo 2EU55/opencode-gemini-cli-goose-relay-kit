@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-EU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEA Romania (19% TVA) & Malta (18% VAT) OpenCode / Gemini CLI / Goose Relay Fixer (2026-12-11)</title><meta name="description" content="EEA localized terminal agent relay troubleshooting for Romania (19% TVA) & Malta (18% VAT) developers. 360/775 relays online (46.5%) on 2026-12-11.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/eea-eu.html">
+<link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/en.html">
+<link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/eea-eu.html">
+<link rel="alternate" hreflang="de-DE" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/eea-de.html">
+<link rel="alternate" hreflang="fr-FR" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/eea-fr.html">
+<meta property="og:image" content="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/discover-1200x630.svg">
+<style>:root{--bg:#0b1222;--card:#121c36;--line:#263760;--text:#e8eefc;--muted:#9fb0d6;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 64px}.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:13px}
+.nav a{color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px}.nav a.active{background:var(--accent);color:#041222;font-weight:700}
+h1{font-size:28px;margin:8px 0 10px}.geo-lead{background:#101a34;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:#182548}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1428;color:var(--text);margin-bottom:10px}
+pre{background:#090f1d;border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btn,button{padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#041222;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#041a0d}.btn.warn{background:var(--warn);border-color:var(--warn);color:#1f1300}.btn.ghost{background:transparent;color:var(--accent)}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:#0f172c}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}footer{margin-top:32px;font-size:13px;color:var(--muted)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does OpenCode return 404 on third-party New-API relays?","acceptedAnswer":{"@type":"Answer","text":"Either a duplicate /v1/v1 suffix is appended or the SDK hits /v1/responses which most relays do not implement. Use @ai-sdk/openai-compatible with a single /v1."}},{"@type":"Question","name":"How do I fix Gemini CLI auto-gemini-3 400 errors on custom relays?","acceptedAnswer":{"@type":"Answer","text":"Pin an explicit GEMINI_MODEL supported by your relay and strip any trailing /v1 from GOOGLE_GEMINI_BASE_URL."}},{"@type":"Question","name":"How do I fix Block Goose empty URL 404 and [1210] thinking errors?","acceptedAnswer":{"@type":"Answer","text":"Configure OPENAI_HOST without /v1 and set OPENAI_BASE_PATH=v1/chat/completions while disabling unsupported thinking parameters."}},{"@type":"Question","name":"How many AI API relays are actually online on 2026-12-11?","acceptedAnswer":{"@type":"Answer","text":"360 out of 775 monitored relays (46.5%) are online; 413 have been down >=3 days (53.3%). Check jvlangai.com/alive before topping up."}},{"@type":"Question","name":"Does this repository include Dart pub.dev and Deno JSR packages?","acceptedAnswer":{"@type":"Answer","text":"Yes, dart-pkg/pubspec.yaml and jsr.json provide zero-dependency read-only uptime and URL normalization utilities under MIT license."}}]}</script>
+</head>
+<body onload="genFix()">
+<div class="wrap">
+<nav class="nav">
+  <a href="./" class="">中文主版</a>
+  <a href="./en.html" class="">Global EN</a>
+  <a href="./eea-eu.html" class="active">EEA RO/MT</a>
+  <a href="./eea-de.html" class="">DE (19% MwSt)</a>
+  <a href="./eea-fr.html" class="">FR (20% TVA)</a>
+  <a href="https://jvlangai.com/alive?utm_source=github_agent_fixer&utm_campaign=g1030-23" target="_blank" rel="noopener">Live 360/775 Uptime ↗</a>
+</nav>
+<h1>EEA (RO 19% TVA / MT 18% VAT) OpenCode, Gemini CLI & Goose Relay Fixer</h1>
+<div class="geo-lead">For EEA developers in Romania (19% TVA) and Malta (18% VAT) avoiding $40/seat IDE lock-in: 360 of 775 relays are online on 2026-12-11 (46.5%). Patch OpenCode, Gemini CLI, and Goose endpoints locally and verify live uptime at jvlangai.com/alive.</div>
+<section class="card">
+  <h2>100% Local Config Patch Generator (Zero API Key Upload)</h2>
+  <label>Terminal Agent</label>
+  <select id="clientSel" onchange="genFix()">
+    <option value="opencode">OpenCode (Fix /v1/v1 404 & /v1/responses)</option>
+    <option value="gemini-cli">Gemini CLI (Fix auto-gemini-3 400 Alias)</option>
+    <option value="goose">Block Goose (Fix Empty Custom URL & [1210] Thinking)</option>
+  </select>
+  <label>Relay Base URL (Sanitized Placeholder)</label>
+  <input id="urlIn" value="https://your-verified-relay.example" oninput="genFix()">
+  <label>Target Model ID</label>
+  <input id="modelIn" value="claude-sonnet-4-6" oninput="genFix()">
+  <pre><code id="fixOut"></code></pre>
+  <div class="btns"><a class="btn ok" href="https://jvlangai.com/alive?utm_source=github_agent_fixer_en&utm_campaign=g1030-23" target="_blank" rel="noopener">Check 360 Live Relays ↗</a><a class="btn ghost" href="https://jvlangai.com/?utm_source=github_agent_fixer_en&utm_campaign=g1030-23" target="_blank" rel="noopener">Compare Model Prices ↗</a></div>
+</section>
+<section class="card">
+  <h2>2026-12-11 Terminal Agent Relay Error Matrix</h2>
+  <table>
+    <thead><tr><th>Agent</th><th>Error Code</th><th>Root Cause on New-API / One-API</th><th>Verified Fix</th></tr></thead>
+    <tbody>
+      <tr><td><strong>OpenCode</strong></td><td>404 Not Found</td><td>Double <code>/v1/v1</code> suffix or unsupported <code>/v1/responses</code></td><td>Switch to <code>@ai-sdk/openai-compatible</code> + single <code>/v1</code></td></tr>
+      <tr><td><strong>Gemini CLI</strong></td><td>400 Bad Request</td><td>Default <code>auto-gemini-3</code> alias rejected by relay</td><td>Pin explicit <code>GEMINI_MODEL</code> and strip trailing <code>/v1</code></td></tr>
+      <tr><td><strong>Block Goose</strong></td><td>404 / [1210]</td><td>Empty custom URL routing or unsupported thinking parameter</td><td>Set <code>OPENAI_HOST</code> + <code>OPENAI_BASE_PATH=v1/chat/completions</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="card">
+  <h2>FAQ (5 Questions)</h2>
+  <details><summary>Why does OpenCode return 404 on third-party New-API relays?</summary><p>Either a duplicate /v1/v1 suffix is appended or the SDK hits /v1/responses which most relays do not implement. Use @ai-sdk/openai-compatible with a single /v1.</p></details>
+<details><summary>How do I fix Gemini CLI auto-gemini-3 400 errors on custom relays?</summary><p>Pin an explicit GEMINI_MODEL supported by your relay and strip any trailing /v1 from GOOGLE_GEMINI_BASE_URL.</p></details>
+<details><summary>How do I fix Block Goose empty URL 404 and [1210] thinking errors?</summary><p>Configure OPENAI_HOST without /v1 and set OPENAI_BASE_PATH=v1/chat/completions while disabling unsupported thinking parameters.</p></details>
+<details><summary>How many AI API relays are actually online on 2026-12-11?</summary><p>360 out of 775 monitored relays (46.5%) are online; 413 have been down >=3 days (53.3%). Check jvlangai.com/alive before topping up.</p></details>
+<details><summary>Does this repository include Dart pub.dev and Deno JSR packages?</summary><p>Yes, dart-pkg/pubspec.yaml and jsr.json provide zero-dependency read-only uptime and URL normalization utilities under MIT license.</p></details>
+</section>
+<footer>
+  <p>Zero-dep Dart (pub.dev skeleton) + Deno JSR + Node MIT CLI · Live 360/775 Uptime: <a href="https://jvlangai.com/alive?utm_source=github_agent_fixer&utm_campaign=g1030-23">jvlangai.com/alive</a> · <a href="https://jvlangai.com/?utm_source=github_agent_fixer&utm_campaign=g1030-23">jvlangai.com</a> · <a href="https://2eu55.github.io/ai-api-relay-monitor/">23-Site Hub</a></p>
+</footer>
+</div><script>
+function genFix(){
+  const c=document.getElementById('clientSel').value;
+  const u=(document.getElementById('urlIn').value||'https://your-relay.example').trim().replace(/\/+$/,'');
+  const m=(document.getElementById('modelIn').value||'claude-sonnet-4-6').trim();
+  const baseNoV1=u.replace(/\/v1$/,'');
+  let out='';
+  if(c==='opencode'){
+    out=JSON.stringify({provider:{custom_relay:{npm:'@ai-sdk/openai-compatible',options:{baseURL:baseNoV1+'/v1',apiKey:'{env:RELAY_API_KEY}'},models:{[m]:{name:m}}}}},null,2);
+  } else if(c==='gemini-cli'){
+    out='# Gemini CLI .env (fixes auto-gemini-3 400 alias error)\nGOOGLE_GEMINI_BASE_URL='+baseNoV1+'\nGEMINI_API_KEY=sk-YOUR_LOCAL_KEY\nGEMINI_MODEL='+m;
+  } else {
+    out='# Block Goose custom provider (fixes 404 empty URL & [1210] thinking error)\nGOOSE_PROVIDER: openai\nOPENAI_HOST: '+baseNoV1+'\nOPENAI_BASE_PATH: v1/chat/completions\nGOOSE_MODEL: '+m;
+  }
+  document.getElementById('fixOut').textContent=out;
+}
+</script></body></html>

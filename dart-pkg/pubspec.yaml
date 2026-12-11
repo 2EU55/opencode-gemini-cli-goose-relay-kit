@@ -1,0 +1,11 @@
+name: jvlang_relay
+description: Zero-dependency read-only CLI to verify daily live uptime across 775 LLM API relays (jvlangai.com/alive).
+version: 0.1.0
+repository: https://github.com/2EU55/opencode-gemini-cli-goose-relay-kit
+homepage: https://jvlangai.com/alive
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+executables:
+  jvlang_relay: jvlang_relay

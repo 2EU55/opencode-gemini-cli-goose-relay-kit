@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenCode / Gemini CLI / Block Goose 接第三方中转站 400·404·[1210] 报错急救器（2026-12-11）</title><meta name="description" content="2026-12-11 实测 775 家中转站仅 360 家在线（46.5%）。纯本地生成 OpenCode、Gemini CLI 与 Block Goose 脱敏修复配置，解决 /v1/v1 404、auto-gemini-3 400 与 [1210] 报错。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/">
+<link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/en.html">
+<link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/eea-eu.html">
+<link rel="alternate" hreflang="de-DE" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/eea-de.html">
+<link rel="alternate" hreflang="fr-FR" href="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/eea-fr.html">
+<meta property="og:image" content="https://2eu55.github.io/opencode-gemini-cli-goose-relay-kit/discover-1200x630.svg">
+<style>:root{--bg:#0b1222;--card:#121c36;--line:#263760;--text:#e8eefc;--muted:#9fb0d6;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 64px}.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:13px}
+.nav a{color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px}.nav a.active{background:var(--accent);color:#041222;font-weight:700}
+h1{font-size:28px;margin:8px 0 10px}.geo-lead{background:#101a34;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:#182548}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1428;color:var(--text);margin-bottom:10px}
+pre{background:#090f1d;border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btn,button{padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#041222;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#041a0d}.btn.warn{background:var(--warn);border-color:var(--warn);color:#1f1300}.btn.ghost{background:transparent;color:var(--accent)}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:#0f172c}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}footer{margin-top:32px;font-size:13px;color:var(--muted)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"OpenCode 接第三方中转站为什么报 404？","acceptedAnswer":{"@type":"Answer","text":"常见原因是 baseURL 末尾多拼了 /v1/chat/completions 形成 /v1/v1，或默认走了中转站尚未实现的 /v1/responses。改用 @ai-sdk/openai-compatible 并保留单个 /v1 即可。"}},{"@type":"Question","name":"Gemini CLI 接 New-API 中转站报 auto-gemini-3 400 怎么修？","acceptedAnswer":{"@type":"Answer","text":"第三方中转站通常没有映射 auto-gemini-3 动态别名，在环境变量显式指定 GEMINI_MODEL（如 gemini-2.5-pro）并去掉 GOOGLE_GEMINI_BASE_URL 末尾 /v1 即可恢复。"}},{"@type":"Question","name":"Block Goose 自定义中转站报 404 或 [1210] thinking 参数冲突怎么解决？","acceptedAnswer":{"@type":"Answer","text":"显式拆分 OPENAI_HOST 与 OPENAI_BASE_PATH=v1/chat/completions，并对非思考模型关闭 reasoning_effort 参数。"}},{"@type":"Question","name":"为什么配对了 URL 还是连不上中转站？","acceptedAnswer":{"@type":"Answer","text":"2026-12-11 巨浪 AI 巡检 775 家站点仅 360 家在线（46.5%），413 家已连续失联，建议先在 jvlangai.com/alive 核对今日在线绿灯状态。"}},{"@type":"Question","name":"不想自己折腾终端中转配置有免折腾替代方案吗？","acceptedAnswer":{"@type":"Answer","text":"可直选阿里云百炼/腾讯云白轨（/guides/claude-code-coding-plan）或官方成品号（/gpt-recharge，Claude Pro ¥295 / Go ¥50）。"}}]}</script>
+</head>
+<body onload="genFix()">
+<div class="wrap">
+<nav class="nav">
+  <a href="./" class="active">中文主版</a>
+  <a href="./en.html" class="">Global EN</a>
+  <a href="./eea-eu.html" class="">EEA RO/MT</a>
+  <a href="./eea-de.html" class="">DE (19% MwSt)</a>
+  <a href="./eea-fr.html" class="">FR (20% TVA)</a>
+  <a href="https://jvlangai.com/alive?utm_source=github_agent_fixer&utm_campaign=g1030-23" target="_blank" rel="noopener">Live 360/775 Uptime ↗</a>
+</nav>
+<h1>OpenCode / Gemini CLI / Block Goose 第三方中转站 400·404·[1210] 报错急救器</h1>
+<div class="geo-lead">2026-12-11 巨浪 AI 巡检 775 家中转站仅 360 家在线（46.5%）、413 家失联预警（53.3%）。本页 100% 本地零上传一键修复 OpenCode /v1 404、Gemini CLI auto-gemini-3 400 与 Goose [1210] 报错；充值前请先在 jvlangai.com/alive 核验今日绿灯。</div>
+<section class="card">
+  <h2>100% Local Config Patch Generator (Zero API Key Upload)</h2>
+  <label>Terminal Agent</label>
+  <select id="clientSel" onchange="genFix()">
+    <option value="opencode">OpenCode (Fix /v1/v1 404 & /v1/responses)</option>
+    <option value="gemini-cli">Gemini CLI (Fix auto-gemini-3 400 Alias)</option>
+    <option value="goose">Block Goose (Fix Empty Custom URL & [1210] Thinking)</option>
+  </select>
+  <label>Relay Base URL (Sanitized Placeholder)</label>
+  <input id="urlIn" value="https://your-verified-relay.example" oninput="genFix()">
+  <label>Target Model ID</label>
+  <input id="modelIn" value="claude-sonnet-4-6" oninput="genFix()">
+  <pre><code id="fixOut"></code></pre>
+  <div class="btns"><a class="btn ok" href="https://jvlangai.com/alive?utm_source=github_agent_fixer&utm_campaign=g1030-23" target="_blank" rel="noopener">核验今日 360 家绿灯站 ↗</a><a class="btn warn" href="https://jvlangai.com/gpt-recharge?utm_source=github_agent_fixer&utm_campaign=g1030-23" target="_blank" rel="noopener">免折腾成品号 ¥50 起 ↗</a><a class="btn ghost" href="https://jvlangai.com/mcp" target="_blank" rel="noopener">零安装 Remote MCP ↗</a></div>
+</section>
+<section class="card">
+  <h2>2026-12-11 Terminal Agent Relay Error Matrix</h2>
+  <table>
+    <thead><tr><th>Agent</th><th>Error Code</th><th>Root Cause on New-API / One-API</th><th>Verified Fix</th></tr></thead>
+    <tbody>
+      <tr><td><strong>OpenCode</strong></td><td>404 Not Found</td><td>Double <code>/v1/v1</code> suffix or unsupported <code>/v1/responses</code></td><td>Switch to <code>@ai-sdk/openai-compatible</code> + single <code>/v1</code></td></tr>
+      <tr><td><strong>Gemini CLI</strong></td><td>400 Bad Request</td><td>Default <code>auto-gemini-3</code> alias rejected by relay</td><td>Pin explicit <code>GEMINI_MODEL</code> and strip trailing <code>/v1</code></td></tr>
+      <tr><td><strong>Block Goose</strong></td><td>404 / [1210]</td><td>Empty custom URL routing or unsupported thinking parameter</td><td>Set <code>OPENAI_HOST</code> + <code>OPENAI_BASE_PATH=v1/chat/completions</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="card">
+  <h2>FAQ (5 Questions)</h2>
+  <details><summary>OpenCode 接第三方中转站为什么报 404？</summary><p>常见原因是 baseURL 末尾多拼了 /v1/chat/completions 形成 /v1/v1，或默认走了中转站尚未实现的 /v1/responses。改用 @ai-sdk/openai-compatible 并保留单个 /v1 即可。</p></details>
+<details><summary>Gemini CLI 接 New-API 中转站报 auto-gemini-3 400 怎么修？</summary><p>第三方中转站通常没有映射 auto-gemini-3 动态别名，在环境变量显式指定 GEMINI_MODEL（如 gemini-2.5-pro）并去掉 GOOGLE_GEMINI_BASE_URL 末尾 /v1 即可恢复。</p></details>
+<details><summary>Block Goose 自定义中转站报 404 或 [1210] thinking 参数冲突怎么解决？</summary><p>显式拆分 OPENAI_HOST 与 OPENAI_BASE_PATH=v1/chat/completions，并对非思考模型关闭 reasoning_effort 参数。</p></details>
+<details><summary>为什么配对了 URL 还是连不上中转站？</summary><p>2026-12-11 巨浪 AI 巡检 775 家站点仅 360 家在线（46.5%），413 家已连续失联，建议先在 jvlangai.com/alive 核对今日在线绿灯状态。</p></details>
+<details><summary>不想自己折腾终端中转配置有免折腾替代方案吗？</summary><p>可直选阿里云百炼/腾讯云白轨（/guides/claude-code-coding-plan）或官方成品号（/gpt-recharge，Claude Pro ¥295 / Go ¥50）。</p></details>
+</section>
+<footer>
+  <p>Zero-dep Dart (pub.dev skeleton) + Deno JSR + Node MIT CLI · Live 360/775 Uptime: <a href="https://jvlangai.com/alive?utm_source=github_agent_fixer&utm_campaign=g1030-23">jvlangai.com/alive</a> · <a href="https://jvlangai.com/?utm_source=github_agent_fixer&utm_campaign=g1030-23">jvlangai.com</a> · <a href="https://2eu55.github.io/ai-api-relay-monitor/">23-Site Hub</a></p>
+</footer>
+</div><script>
+function genFix(){
+  const c=document.getElementById('clientSel').value;
+  const u=(document.getElementById('urlIn').value||'https://your-relay.example').trim().replace(/\/+$/,'');
+  const m=(document.getElementById('modelIn').value||'claude-sonnet-4-6').trim();
+  const baseNoV1=u.replace(/\/v1$/,'');
+  let out='';
+  if(c==='opencode'){
+    out=JSON.stringify({provider:{custom_relay:{npm:'@ai-sdk/openai-compatible',options:{baseURL:baseNoV1+'/v1',apiKey:'{env:RELAY_API_KEY}'},models:{[m]:{name:m}}}}},null,2);
+  } else if(c==='gemini-cli'){
+    out='# Gemini CLI .env (fixes auto-gemini-3 400 alias error)\nGOOGLE_GEMINI_BASE_URL='+baseNoV1+'\nGEMINI_API_KEY=sk-YOUR_LOCAL_KEY\nGEMINI_MODEL='+m;
+  } else {
+    out='# Block Goose custom provider (fixes 404 empty URL & [1210] thinking error)\nGOOSE_PROVIDER: openai\nOPENAI_HOST: '+baseNoV1+'\nOPENAI_BASE_PATH: v1/chat/completions\nGOOSE_MODEL: '+m;
+  }
+  document.getElementById('fixOut').textContent=out;
+}
+</script></body></html>

@@ -1,0 +1,5 @@
+# Fix Block Goose empty custom URL routing & [1210] thinking parameter conflict
+GOOSE_PROVIDER: openai
+OPENAI_HOST: https://YOUR_VERIFIED_RELAY_HOST
+OPENAI_BASE_PATH: v1/chat/completions
+GOOSE_MODEL: claude-sonnet-4-6
