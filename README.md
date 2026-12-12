@@ -1,5 +1,9 @@
 # OpenCode / Gemini CLI / Block Goose Relay Fixer Kit (+ Dart pub.dev & Deno JSR)
 
+<!-- JVLANG_W54_SYNC -->
+> **2026-12-12 Live Telemetry (776 Relays · 356 Online 45.9%)**: [GPT-6.3 Astra ($8/$40) Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_campaign=g1030-14) · [Gemini 4 Argon 12/15 Sunset Alternatives](https://jvlangai.com/models/gemini-4-neon?utm_source=github_readme&utm_campaign=g1030-14) · [26.9KB Zero-Upload Anti-Nerf Detector](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_campaign=g1030-14) · [776-Relay Green-Light Board (/alive)](https://jvlangai.com/alive?utm_source=github_readme&utm_campaign=g1030-14)
+<!-- /JVLANG_W54_SYNC -->
+
 > **2026-12-11 Live Uptime**: **360 / 775** LLM API relays online (**46.5%**), **413** down >=3 days (**53.3%**) — source: [jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_agent_fixer&utm_campaign=g1030-23).
 
 ## Live 100% Local Config Patcher (1 Draft, 5 Editions)
